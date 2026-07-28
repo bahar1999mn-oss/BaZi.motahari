@@ -1,0 +1,322 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:tahoma, sans-serif;
+}
+
+body{
+    direction:rtl;
+    min-height:100vh;
+    background:linear-gradient(135deg,#81d4fa,#ce93d8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#app{
+    width:95%;
+    max-width:600px;
+}
+
+/* کارت اصلی بازی */
+
+.card{
+    background:white;
+    border-radius:30px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+
+/* عنوان */
+
+.title{
+    color:#ff9800;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+
+/* شخصیت */
+
+.character{
+    width:180px;
+    height:180px;
+    object-fit:contain;
+    margin:15px auto;
+}
+
+
+/* متن */
+
+.text{
+    font-size:20px;
+    line-height:2;
+    color:#333;
+}
+
+
+/* ورودی */
+
+input{
+    width:90%;
+    padding:15px;
+    border-radius:15px;
+    border:2px solid #42a5f5;
+    font-size:18px;
+    text-align:center;
+    margin:15px;
+}
+
+
+/* دکمه ها */
+
+button{
+    width:90%;
+    padding:15px;
+    margin:8px;
+    border:none;
+    border-radius:20px;
+    background:#ff9800;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+
+button:hover{
+    transform:scale(1.03);
+}
+
+
+/* اطلاعات بالا */
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    background:#e3f2fd;
+    padding:12px;
+    border-radius:15px;
+    font-size:17px;
+    margin-bottom:20px;
+}
+
+
+/* سوال */
+
+.question{
+    font-size:25px;
+    margin:25px 0;
+    color:#333;
+    line-height:1.8;
+}
+
+
+/* گزینه ها */
+
+.option{
+    background:#42a5f5;
+    color:white;
+}
+
+
+.option.correct{
+    background:#43a047;
+}
+
+
+.option.wrong{
+    background:#e53935;
+}
+
+
+/* مرحله */
+
+.stage{
+    color:#1565c0;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+
+/* کارنامه */
+
+.result{
+    font-size:22px;
+    line-height:2;
+}
+
+
+.medal{
+    width:150px;
+    margin:20px;
+}
+
+
+/* طراح */
+
+.designer{
+    margin-top:25px;
+    color:#1565c0;
+    font-size:18px;
+    font-weight:bold;
+}
+
+
+/* انیمیشن ساده */
+
+@keyframes move{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-10px);
+    }
+}
+
+.character{
+    animation:move 1s infinite alternate;
+}
+.characters{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:20px 0;
+}
+
+.characters div{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.characters div:hover{
+    transform:scale(1.05);
+}
+
+.chooseCharacter{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    border-radius:20px;
+}
+
+.characters p{
+    font-size:18px;
+    font-weight:bold;
+    color:#1565c0;
+}
+.game-card{
+    background-size:cover;
+    background-position:center;
+}
+.game-card{
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(5px);
+    padding:20px;
+    border-radius:25px;
+}
+
+.question{
+    font-size:20px;
+    margin:15px 0;
+    line-height:1.6;
+}
+
+.option{
+    width:80%;
+    padding:10px;
+    margin:6px auto;
+    font-size:17px;
+}
+
+.character{
+    width:100px;
+    height:100px;
+}
+.game-card{
+    background:rgba(255,255,255,0.65);
+    width:90%;
+    max-width:500px;
+    padding:15px;
+    margin:auto;
+}
+
+.game-card .question{
+    background:rgba(255,255,255,0.8);
+    border-radius:15px;
+    padding:10px;
+    font-size:19px;
+}
+
+.game-card .option{
+    width:75%;
+    padding:9px;
+    font-size:16px;
+}
+
+.info{
+    background:rgba(255,255,255,0.75);
+    font-size:15px;
+}
+
+.game-card .character{
+    width:80px;
+    height:80px;
+}
+body{
+    background-size:100% 100%;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+.start-card{
+    background:rgba(255,255,255,0.9);
+    border-radius:35px;
+    padding:30px 20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+
+.start-title{
+    font-size:34px;
+    color:#ff9800;
+    margin-bottom:10px;
+    text-shadow:2px 2px #ffe082;
+}
+
+
+.subtitle{
+    font-size:20px;
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+
+.chooseCharacter{
+    border:4px solid transparent;
+    border-radius:25px;
+    transition:.3s;
+}
+
+
+.characters div:hover .chooseCharacter{
+    border-color:#ff9800;
+    transform:translateY(-8px);
+}
+
+
+.start-btn{
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 5px 10px rgba(0,0,0,.2);
+}
+
+
+.designer{
+    font-family:tahoma;
+    margin-top:20px;
+}

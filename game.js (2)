@@ -1,0 +1,387 @@
+let app = document.getElementById("app");
+
+let name = "";
+let score = 0;
+let correct = 0;
+let wrong = 0;
+
+let stage = "math";
+let index = 0;
+
+let currentQuestions = mathQuestions;
+let selectedCharacter = "boy";
+const music = new Audio("sounds/music.mp3");
+music.loop = true;
+music.volume = 0.2;
+// شروع صفحه
+function chooseCharacter(type){
+
+selectedCharacter = type;
+
+alert("قهرمان شما انتخاب شد 🌟");
+
+}
+showStart();
+
+
+function showStart(){
+
+app.innerHTML = `
+
+<div class="card">
+
+<h1 class="start-title">
+🌟 سفر به سرزمین دانایی 🌟
+</h1>
+
+<p class="subtitle">
+ماجراجویی ریاضی و فارسی کلاس اول
+</p>
+
+<div class="characters">
+
+<div onclick="chooseCharacter('girl')">
+<img class="chooseCharacter"
+src="images/girl.png">
+<p>👧 قهرمان دختر</p>
+</div>
+
+
+<div onclick="chooseCharacter('boy')">
+<img class="chooseCharacter"
+src="images/boy.png">
+<p>👦 قهرمان پسر</p>
+</div>
+
+</div>
+
+<p class="text">
+به ماجراجویی یادگیری خوش آمدی
+</p>
+
+<input id="nameInput"
+placeholder="نام دانش‌آموز">
+
+<button class="start-btn" onclick="startGame()">
+🚀 شروع ماجراجویی
+</button>
+
+
+<div class="designer">
+طراح: سعیده مطهری
+</div>
+
+
+</div>
+
+`;
+
+}
+
+
+
+function startGame(){
+
+let input=document.getElementById("nameInput");
+
+if(input.value.trim()==""){
+alert("لطفاً نام دانش‌آموز را وارد کنید");
+return;
+}
+
+
+name=input.value;
+music.play().catch(function(error){
+    console.log(error);
+});
+if(selectedCharacter=="girl"){
+selectedCharacter="images/girl.png";
+}
+else{
+selectedCharacter="images/boy.png";
+}
+
+stage="math";
+index=0;
+score=0;
+correct=0;
+wrong=0;
+
+currentQuestions=mathQuestions;
+
+
+showQuestion();
+
+}
+
+
+
+
+function showQuestion(){
+
+
+let q=currentQuestions[index];
+document.body.style.backgroundImage =
+stage=="math" ?
+"url('images/math-bg.jpg')" :
+"url('images/persian-bg.jpg')";
+
+app.innerHTML=`
+
+<div class="card game-card">
+
+
+<div class="info">
+
+<span>
+👤 ${name}
+</span>
+
+<span>
+⭐ ${score}
+</span>
+
+</div>
+
+
+<h2 class="stage">
+
+${stage=="math"?
+"🧮 شهر اعداد درخشان":
+"📚 جنگل واژه‌های جادویی"}
+
+</h2>
+
+
+
+<img class="character"
+src="${selectedCharacter}"
+
+
+<div class="question">
+
+${q.q}
+
+</div>
+
+
+<div id="buttons">
+
+
+${q.options.map((x,i)=>
+
+`
+<button class="option"
+onclick="checkAnswer(${i},this)">
+${x}
+</button>
+
+`
+
+).join("")}
+
+
+</div>
+
+
+<div class="designer">
+طراح: سعیده مطهری
+</div>
+
+
+</div>
+
+`;
+
+}
+
+
+
+
+function checkAnswer(choice,btn){
+
+
+let q=currentQuestions[index];
+
+
+let buttons=document.querySelectorAll(".option");
+
+
+buttons.forEach(b=>{
+b.disabled=true;
+});
+
+
+if(choice==q.a){
+
+let correctSound = new Audio("sounds/correct.mp3");
+correctSound.play();
+
+btn.classList.add("correct");
+
+score+=10;
+correct++;
+
+}
+
+else{
+
+let wrongSound = new Audio("sounds/wrong.mp3");
+wrongSound.play();
+
+btn.classList.add("wrong");
+
+buttons[q.a].classList.add("correct");
+
+wrong++;
+
+}
+
+
+
+setTimeout(nextQuestion,1000);
+
+
+}
+
+
+
+
+function nextQuestion(){
+
+
+index++;
+
+
+if(index < currentQuestions.length){
+
+showQuestion();
+
+return;
+
+}
+
+
+// رفتن به مرحله فارسی
+
+if(stage=="math"){
+
+stage="persian";
+
+index=0;
+
+currentQuestions=persianQuestions;
+
+
+alert("🎉 مرحله ریاضی تمام شد! وارد مرحله فارسی شو.");
+
+
+showQuestion();
+
+return;
+
+}
+
+
+// پایان بازی
+
+showResult();
+
+
+}
+
+
+
+
+function showResult(){
+
+celebrate();
+
+let medal="";
+
+if(score>=180){
+
+medal="🥇 مدال طلا";
+
+}
+
+else if(score>=120){
+
+medal="🥈 مدال نقره";
+
+}
+
+else{
+
+medal="🥉 مدال برنز";
+
+}
+
+
+
+app.innerHTML=`
+
+<div class="card">
+
+
+<h1 class="title">
+🏆 کارنامه
+</h1>
+
+
+<img class="character"
+src="${selectedCharacter}"
+
+
+<div class="result">
+
+
+<p>
+👤 ${name}
+</p>
+
+
+<p>
+⭐ امتیاز: ${score}
+</p>
+
+
+<p>
+✅ درست: ${correct}
+</p>
+
+
+<p>
+❌ غلط: ${wrong}
+</p>
+
+
+<h2>
+${medal}
+</h2>
+
+
+</div>
+
+
+
+<div class="designer">
+طراح: سعیده مطهری
+</div>
+
+
+</div>
+
+`;
+
+
+}
+function celebrate(){
+
+confetti({
+    particleCount:150,
+    spread:120,
+    origin:{ y:0.6 }
+});
+
+}
